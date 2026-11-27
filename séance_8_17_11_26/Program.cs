@@ -286,7 +286,6 @@ Console.WriteLine("Trouvé en " + essais + " essais");
 
 //========================================================
 
-
 //Exercice 9
 
 //Avec do...while
@@ -322,3 +321,74 @@ while (prix != 0)
 }
 
 Console.WriteLine($"Le coût total est {prix_total} pour {nb_article} articles");
+
+//========================================================
+
+//Exercice 10
+
+//Avec do...while
+const double kmVersMiles = 0.621371;
+const double milesVersKm = 1.60934;
+
+string choix;
+
+do
+{
+    Console.WriteLine("=== CONVERSION ===\r\n1 - Km vers miles\r\n2 - Miles vers km\r\nq - Quitter");
+    choix = Console.ReadLine();
+
+    if (choix == "q")
+    {
+        Console.WriteLine("Au revoir");
+    }
+    else if (choix == "1")
+    {
+        Console.Write("Entrez une distance en km : ");
+        double distance = double.Parse(Console.ReadLine());
+        Console.WriteLine($"{distance} km = {distance * kmVersMiles} miles");
+    }
+    else if (choix == "2")
+    {
+        Console.Write("Entrez une distance en miles : ");
+        double distance = double.Parse(Console.ReadLine());
+        Console.WriteLine($"{distance} miles = {distance * milesVersKm} km");
+    }
+    else
+    {
+        Console.WriteLine("Choix invalide.");
+    }
+}
+while (choix != "q");
+
+//Avec while
+const double kmVersMiles = 0.621371;
+const double milesVersKm = 1.60934;
+
+string choix = "";
+
+while (choix != "q")
+{
+    Console.WriteLine("=== CONVERSION ===\r\n1 - Km vers miles\r\n2 - Miles vers km\r\nq - Quitter");
+    choix = Console.ReadLine();
+
+    if (choix == "q")
+    {
+        Console.WriteLine("Au revoir");
+    }
+    else if (choix == "1")
+    {
+        Console.Write("Entrez une distance en km : ");
+        double distance = double.Parse(Console.ReadLine());
+        Console.WriteLine($"{distance} km = {distance * kmVersMiles} miles");
+    }
+    else if (choix == "2")
+    {
+        Console.Write("Entrez une distance en miles : ");
+        double distance = double.Parse(Console.ReadLine());
+        Console.WriteLine($"{distance} miles = {distance * milesVersKm} km");
+    }
+    else
+    {
+        Console.WriteLine("Choix invalide.");
+    }
+}
