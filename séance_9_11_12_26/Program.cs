@@ -285,3 +285,147 @@ for (int i = 0; i < mult.Length; i++)
 }
 Console.WriteLine("Nombre de multiples de 3 : " + count);
 Console.WriteLine("Le plus grand nombre : " + max);
+
+//========================================================
+
+//Exercice 7 : Le vote à main levée
+
+int[] votes = { 1, 2, 1, 3, 1, 2, 2, 1 };
+int cdt1 = 0;
+int cdt2 = 0;
+int cdt3 = 0;
+int vainqueur = 0;
+
+foreach (int vote in votes)
+{
+    if (vote == 1)
+    {
+        cdt1++;
+    }
+    else if (vote == 2)
+    {
+        cdt2++;
+    }
+    else if (vote == 3)
+    {
+        cdt3++;
+    }
+}
+
+if (cdt1 > cdt2 && cdt1 > cdt3)
+{
+    vainqueur = 1;
+}
+else if (cdt2 > cdt1 && cdt2 > cdt3)
+{
+    vainqueur = 2;
+}
+else if (cdt3 > cdt1 && cdt3 > cdt2)
+{
+    vainqueur = 3;
+}
+else
+{
+    vainqueur = 0;
+}
+
+Console.WriteLine("Candidat 1 : " + cdt1 + " votes");
+Console.WriteLine("Candidat 2 : " + cdt2 + " votes");
+Console.WriteLine("Candidat 3 : " + cdt3 + " votes");
+Console.WriteLine("Le vainqueur est le candidat " + vainqueur);
+
+//========================================================
+
+//Exercice 8 : Les statistiques de la classe
+
+Console.WriteLine("Entrez le nombre d'étudiants :");
+int n = int.Parse(Console.ReadLine());
+
+if (n <= 0)
+{
+    Console.WriteLine("Le nombre d'étudiants doit être supérieur à 0.");
+    return;
+}
+
+double[] notes = new double[n];
+int admis = 0;
+double total = 0;
+
+for (int i = 0; i < n; i++)
+{
+    Console.WriteLine($"Entrez la note de l'étudiant {i + 1} :");
+    notes[i] = double.Parse(Console.ReadLine());
+}
+
+double max = notes[0];
+double min = notes[0];
+
+foreach (double note in notes)
+{
+    if (note >= 10)
+    {
+        admis++;
+    }
+    if (note > max)
+    {
+        max = note;
+    }
+    if (note < min)
+    {
+        min = note;
+    }
+    total += note;
+}
+
+Console.WriteLine($"Admis : {admis}");
+Console.WriteLine($"Meilleure note : {max}, plus basse : {min}");
+Console.WriteLine($"Moyenne : {total / n}");
+
+//========================================================
+
+//Exercice 9 : Les écarts entre deux villes
+
+int[] paris = { 12, 14, 15, 11, 13 };
+int[] marseille = { 16, 18, 19, 17, 18 };
+
+int[] ecarts = new int[paris.Length];
+double sommeEcarts = 0;
+
+for (int i = 0; i < paris.Length; i++)
+{
+    ecarts[i] = marseille[i] - paris[i];
+    sommeEcarts += ecarts[i];
+    // Afficher l'écart pour chaque jour
+    string signe = "";
+    // Déterminer le signe de l'écart
+    if (ecarts[i] >= 0)
+    {
+        signe = "+";
+    }
+
+    Console.WriteLine($"Jour {i + 1} : {signe}{ecarts[i]} degrés");
+}
+
+double ecartMoyen = sommeEcarts / ecarts.Length;
+Console.WriteLine($"Écart moyen : {ecartMoyen} degrés");
+
+//========================================================
+
+//Exercice 10 : La relance des solde
+
+int[] prix = { 120, 80, 200, 60 };
+int[] nvx_ = new int[prix.Length];
+Console.WriteLine("Entrez le pourcentage de réduction (0-100) :");
+int pourcentage = int.Parse(Console.ReadLine());
+for (int i = 0; i < prix.Length; i++)
+{
+    nvx_[i] = prix[i] - (prix[i] * pourcentage / 100);
+}
+for (int i = 0; i < prix.Length; i++)
+{
+    Console.WriteLine($"Prix original : {prix[i]}, Prix après réduction : {nvx_[i]}");
+    if (prix[i] < 100)
+    {
+        Console.WriteLine("(moins de 100 euros)");
+    }
+}
