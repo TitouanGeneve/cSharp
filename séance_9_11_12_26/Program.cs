@@ -177,3 +177,111 @@ for (int i = notes.Length - 1; i >= 0; i--)
 {
     Console.Write($"{notes[i]}, ");
 }
+
+//========================================================
+//========================================================
+//========================================================
+
+//Exercice 1 : Courses
+
+string[] courses = {"pain","beurre","café","sucre"};
+for (int i = 0; i < courses.Length; i++)
+{
+    Console.WriteLine($"Acheté : {courses[i]}");
+}
+
+//========================================================
+
+//Exercice 2 : Total des dons
+
+double[] dons = {15.50, 20, 8.25,  40.00};
+double total = 0;
+foreach (double don in dons)
+{
+    total += don;
+}
+Console.WriteLine("Total collecté: " + total);
+
+//========================================================
+
+//Exercice 3 :  Au-dessus du seuil
+
+double[] temp = { 21, 25, 19, 28, 24 };
+double tempsup = 0;
+Console.WriteLine("Entrez le seuil de température :");
+double seuil = double.Parse(Console.ReadLine());
+foreach (double t in temp)
+{
+    if (t > seuil)
+    {
+        tempsup++;
+    }
+}
+
+Console.WriteLine("Le nombre de températures supérieures au seuil est : " + tempsup);
+
+//========================================================
+
+//Exercice 4 : Le meilleur lancer
+
+int[] lance = {42, 87, 15, 63, 55};
+int max = 0;
+foreach (int i in lance)
+{
+    if (i > max)
+    {
+        max = i;
+    }
+}
+Console.WriteLine($"Meilleur lancer : {max}");
+
+//========================================================
+
+//Exercice 5 : Le stand de sandwiches
+
+string[] sandwich = {"jambon","fromage","végétarien"};
+Console.WriteLine("Choisissez une formule : jambon, fromage ou végétarien");
+string choix = Console.ReadLine();
+bool trouve = false;
+for (int i = 0; i < sandwich.Length; i++)
+{
+    if (choix == sandwich[i])
+    {
+        trouve = true;
+        break;
+    }
+    else
+    {
+        trouve = false;
+    }
+}
+if (trouve)
+{
+    Console.WriteLine("Formule disponible.");
+}
+else
+{
+    Console.WriteLine("Formule non disponible.");
+}
+
+//========================================================
+
+//Exercice 6 : Le compteur de multiples
+
+
+int[] mult = { 7, 12, 9, 30, 4, 18 };
+int count = 0;
+int max = 0;
+for (int i = 0; i < mult.Length; i++)
+{
+    if (mult[i] % 3 == 0)
+    {
+        count++;
+    }
+    if (mult[i] > max)
+    {
+        max = mult[i];
+    }
+}
+Console.WriteLine("Nombre de multiples de 3 : " + count);
+Console.WriteLine("Le plus grand nombre : " + max);
