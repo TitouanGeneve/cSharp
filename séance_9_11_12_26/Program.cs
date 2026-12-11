@@ -429,3 +429,99 @@ for (int i = 0; i < prix.Length; i++)
         Console.WriteLine("(moins de 100 euros)");
     }
 }
+
+//========================================================
+
+//Exercice 1 :
+
+int[] valeurs = { 1, 2, 3, 4, 5 };
+
+Console.Write("Avant : ");
+for (int k = 0; k < valeurs.Length; k++)
+{
+    Console.Write($"{valeurs[k]}");
+}
+Console.WriteLine();
+
+int temp_1 = 0;
+int temp_2 = valeurs.Length - 1;
+
+while (temp_1 < temp_2)
+{
+    int temp = valeurs[temp_1];
+    valeurs[temp_1] = valeurs[temp_2];
+    valeurs[temp_2] = temp;
+
+    temp_1++;
+    temp_2--;
+}
+Console.Write("Après : ");
+for (int k = 0; k < valeurs.Length; k++)
+{
+    Console.Write($"{valeurs[k]}");
+}
+Console.WriteLine();
+
+//========================================================
+
+//Exercice 2 :
+
+int[] notes = { 12, 8, 17, 4, 9, 14 };
+
+int tranche0a5 = 0;
+int tranche6a10 = 0;
+int tranche11a15 = 0;
+int tranche16a20 = 0;
+
+foreach (int note in notes)
+{
+    if (note <= 5)
+    {
+        tranche0a5++;
+    }
+    else if (note <= 10)
+    {
+        tranche6a10++;
+    }
+    else if (note <= 15)
+    {
+        tranche11a15++;
+    }
+    else
+    {
+        tranche16a20++;
+    }
+}
+
+
+Console.Write("0 à 5 : ");
+for (int i = 0; i < tranche0a5; i++)
+{
+    Console.Write("*");
+}
+Console.WriteLine();
+
+Console.Write("6 à 10 : ");
+for (int i = 0; i < tranche6a10; i++)
+{
+    Console.Write("*");
+}
+Console.WriteLine();
+
+Console.Write("11 à 15 : ");
+for (int i = 0; i < tranche11a15; i++)
+{
+    Console.Write("*");
+}
+Console.WriteLine();
+
+Console.Write("16 à 20 : ");
+for (int i = 0; i < tranche16a20; i++)
+{
+    Console.Write("*");
+}
+Console.WriteLine();
+
+//========================================================
+
+//Exercice 3 :
